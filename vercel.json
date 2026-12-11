@@ -40,8 +40,8 @@
   ],
   "redirects": [
     {
-      "source": "/mapa",
-      "destination": "/mapa/",
+      "source": "/((?!api(?:/|$)|reservas(?:/|$))(?:[^/]+/)*[^/.]+)",
+      "destination": "/$1/",
       "permanent": true
     }
   ]
