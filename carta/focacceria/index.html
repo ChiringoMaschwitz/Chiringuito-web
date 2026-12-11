@@ -15,6 +15,8 @@
 <style>
   /* Archivo variable (ancho 62–125 %, peso 100–900), la misma letra de grupochiringuito.com.ar */
   @font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fuentes/archivo-latin-wdth-normal.woff2) format('woff2')}
+  /* Anton: la letra de títulos de la carta del Chiringuito, solo para la solapa invitada "Cocina Chiri" */
+  @font-face{font-family:'Anton';font-style:normal;font-display:swap;font-weight:400;src:url(fuentes/anton-latin-400.woff2) format('woff2')}
 
   /* Solapas que se apilan: cada sección es una hoja que sube y tapa a la anterior */
   :root{
@@ -153,6 +155,32 @@
   .t-vardo .baldosa{background:var(--lima);color:#101110;padding:16px;border-radius:6px;-webkit-mask:url(img/vardo-grunge.png) 0 0/300px 300px;mask:url(img/vardo-grunge.png) 0 0/300px 300px}
   .t-vardo .baldosa .cifra{color:var(--violeta)}
   .t-vardo .baldosa b{font-size:clamp(30px,8.5vw,48px);font-stretch:62%;font-weight:900}
+  /* ---------- solapa invitada: Cocina Chiri (carbón + ámbar + Anton, los colores de la carta del Chiringuito) ---------- */
+  .t-chiri{--fondo:#171310;--texto:#F4EEE3;--suave-t:#B9AF9E;--chip:#E8B84B;--chip-t:#1C1B18;--card:#221C16;--acento:#E8B84B;
+    background:radial-gradient(120% 420px at 50% 0, rgba(232,184,75,.16), rgba(232,184,75,0) 70%), #171310}
+  .t-chiri .velo{background:#000}
+  .chiri-sello{display:inline-block;margin:0 0 14px;padding:5px 12px 3px;border-radius:3px;background:#E8B84B;color:#1C1B18;font-family:'Anton',sans-serif;font-size:15px;letter-spacing:.06em;text-transform:uppercase;line-height:1.1;transform:rotate(-2.5deg);box-shadow:3px 3px 0 #B8892A}
+  .t-chiri .cab h2{font-family:'Anton',sans-serif;font-weight:400;font-stretch:normal;text-transform:uppercase;letter-spacing:.005em;line-height:.9}
+  .t-chiri .cab h2 em{font-style:normal;color:#E8B84B}
+  .t-chiri .cab .bajada{color:var(--suave-t)}
+  .t-chiri .cab .bajada span{color:var(--texto)}
+  .chiri-saltos{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+  .chiri-saltos button{display:inline-flex;align-items:baseline;gap:8px;min-height:44px;padding:10px 16px;border:1px solid rgba(232,184,75,.45);border-radius:999px;background:rgba(232,184,75,.06);color:#F4EEE3;font:600 15px/1 var(--letra);cursor:pointer;transition:background 160ms var(--ease-out),transform 160ms var(--ease-out)}
+  .chiri-saltos button:active{transform:scale(.96)}
+  @media (hover:hover) and (pointer:fine){.chiri-saltos button:hover{background:rgba(232,184,75,.18)}}
+  .chiri-saltos .num{font-size:13px;color:#E8B84B}
+  .t-chiri .sub{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:48px 0 16px;padding-top:18px;border-top:1px solid rgba(244,238,227,.12);font-family:'Anton',sans-serif;font-weight:400;font-stretch:normal;font-size:clamp(34px,10vw,56px);letter-spacing:.01em;line-height:.95;scroll-margin-top:84px}
+  .t-chiri .sub .desliza{display:inline-flex;align-items:center;gap:6px;font:600 var(--s-chico)/1 var(--letra);text-transform:none;letter-spacing:0;color:#E8B84B;white-space:nowrap}
+  .t-chiri .sub .desliza .ico{width:18px;height:18px}
+  .t-chiri .plato h3{font-weight:700}
+  .t-chiri .plato .marco{box-shadow:0 10px 26px rgba(0,0,0,.35)}
+  .t-chiri .like{background:rgba(23,19,16,.6)}
+  /* riel: fila que se desliza con el dedo, para que 12 burgers ocupen una sola franja */
+  .riel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 4px;list-style:none;scrollbar-width:none;overscroll-behavior-x:contain;scroll-padding-inline:16px}
+  .riel::-webkit-scrollbar{display:none}
+  .riel .plato{flex:0 0 64%;max-width:300px;scroll-snap-align:start}
+  .riel .plato .desc{-webkit-line-clamp:2}
+
   /* sticker "2x1": sale en cualquier producto con "2x1" en el Grupo (se saca borrándolo desde el panel) */
   .promo-2x1{display:inline-flex;align-items:center;padding:4px 11px 2px;border-radius:3px;background:#8A2BE2;color:#fff;font-stretch:62%;font-weight:900;font-size:22px;line-height:1;letter-spacing:.01em;transform:rotate(3deg);align-self:center}
   .t-vardo .promo-2x1{font-size:24px;box-shadow:3px 3px 0 #101110;-webkit-mask:url(img/vardo-grunge.png) 0 0/220px 220px;mask:url(img/vardo-grunge.png) 0 0/220px 220px}
@@ -355,6 +383,8 @@
     .solapa{padding:14px 32px 96px}
     .tira{margin:0 -32px 40px;padding:0 32px}
     .tira li{flex-basis:300px}
+    .riel{margin:0 -32px;padding:0 32px 4px;scroll-padding-inline:32px}
+    .riel .plato{flex-basis:280px}
     .lista.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
     .portada{padding:0 40px 56px}
   }
@@ -374,6 +404,9 @@
     .js .solapa.vista .plato{opacity:1;transform:none}
     .js .solapa .cab h2{transform:translateY(24px);opacity:0;transition:transform 700ms var(--ease-out),opacity 500ms var(--ease-out)}
     .js .solapa.vista .cab h2{transform:none;opacity:1}
+    .js .solapa .chiri-sello{opacity:0;transform:rotate(-12deg) scale(1.4);transition:opacity 300ms var(--ease-out) 350ms,transform 450ms var(--ease-out) 350ms}
+    .js .solapa.vista .chiri-sello{opacity:1;transform:rotate(-2.5deg)}
+    .js .solapa.vista .sub .desliza .ico{animation:empuja 900ms var(--ease-in-out) 600ms 3}
     .js .solapa.vista .tira-cab .desliza .ico{animation:empuja 900ms var(--ease-in-out) 500ms 3}
   }
   @keyframes acerca{from{transform:scale(1.08)}to{transform:none}}
@@ -464,6 +497,7 @@ var SOLAPAS = [
   {id:'focaccias', titulo:'Focaccias', secciones:['Creaciones'],            tema:'papel',   bajada:'Enormes, de masa propia. Enteras o mitad.', tira:true, armala:true, vermut:true},
   {id:'picadas',   titulo:'Picadas',   secciones:['Picadas'],               tema:'durazno', bajada:'Tablas para compartir.', vermut:true},
   {id:'pastas',    titulo:'Pastas',    secciones:['Pastas','Salsas'],       tema:'ambar', bajada:'', listas:['Salsas']},
+  {id:'chiri',     titulo:'Cocina Chiri', secciones:['Hamburguesas','Pizzas','Platos'], tema:'chiri', bajada:'Burgers, pizzas y platos de la casa grande.', invitada:true, rieles:['Hamburguesas','Pizzas']},   /* solapa invitada: platos de la cocina del Chiringuito */
   {id:'vermouth',  titulo:'Vermouth',  secciones:['Vermouth','Vermut'],     tema:'vermut',  bajada:'Con sifón, hielo y naranja.'},
   {id:'meriendas', titulo:'Meriendas', secciones:['Desayunos y meriendas','Calentitos','Panadería','Brunch','Pastelería'], tema:'hueso', bajada:'Café y algo rico, desde las 9.'},
   {id:'bebidas',   titulo:'Bebidas',   secciones:['Bebidas'],               tema:'tinta',   bajada:''}
@@ -644,6 +678,7 @@ function construirSolapa(cfg, secs, porSeccion){
   var cuenta = total ? '<span class="cuenta num">' + total + (total === 1 ? ' opción' : ' opciones') + '</span>' : '';
   var h = '<div class="velo" aria-hidden="true"></div><div class="dentro"><span class="manija" aria-hidden="true"></span>';
   if (cfg.colab) h += cabColab(cfg, bajada, cuenta);
+  else if (cfg.invitada) h += cabInvitada(cfg, bajada, cuenta, secs, porSeccion);
   else h += '<header class="cab"><h2 class="ancho" id="' + cfg.id + '-t" data-ajustar>' + esc(cfg.titulo) + '</h2>' +
     '<p class="bajada">' + (bajada ? '<span>' + esc(bajada) + '</span>' : '') + cuenta + '</p></header>';
   if (cfg.tira) h += tiraFotos();
@@ -656,19 +691,36 @@ function construirSolapa(cfg, secs, porSeccion){
   }
   secs.forEach(function(n){
     var platos = porSeccion[n].filter(function(p){ return !esOpcion(p); });
-    if (secs.length > 1 && n !== cfg.titulo) dentro.insertAdjacentHTML('beforeend', '<h3 class="sub ancho">' + esc(n) + '</h3>');
+    var esRiel = !!(cfg.rieles && cfg.rieles.indexOf(n) > -1 && platos.length > 2);
+    if (cfg.invitada) dentro.insertAdjacentHTML('beforeend', '<h3 class="sub" id="' + cfg.id + '-' + slug(n) + '">' + esc(n) + (esRiel ? '<span class="desliza">Deslizá ' + ICO.der + '</span>' : '') + '</h3>');
+    else if (secs.length > 1 && n !== cfg.titulo) dentro.insertAdjacentHTML('beforeend', '<h3 class="sub ancho">' + esc(n) + '</h3>');
+    if (esRiel){ dentro.appendChild(riel(platos, n)); return; }
     var conFoto = platos.filter(function(p){ return p.foto; }).length;
-    var esGrilla = ['entradas','focaccias','picadas','pastas','vardo'].indexOf(cfg.id) > -1 || conFoto / Math.max(platos.length,1) >= 0.5;
+    var esGrilla = ['entradas','focaccias','picadas','pastas','vardo','chiri'].indexOf(cfg.id) > -1 || conFoto / Math.max(platos.length,1) >= 0.5;
     if (cfg.listas && cfg.listas.indexOf(n) > -1) esGrilla = false;
     if (cfg.id === 'bebidas' || cfg.id === 'vermouth') esGrilla = false;
     dentro.appendChild(esGrilla ? grilla(platos, n) : listaSimple(platos, cfg));
   });
   if (cfg.id === 'vermouth' && MODO_DEMO && VERMUT.some(function(p){ return tipo(p) === 'ejemplo'; }))
     dentro.insertAdjacentHTML('beforeend', '<p class="nota-demo">Lista de ejemplo: faltan los vermouth reales y sus precios.</p>');
+  if (cfg.invitada) dentro.querySelectorAll('.chiri-saltos [data-salto]').forEach(function(b){ b.onclick = function(){ var d = $(b.dataset.salto); if (d) scrollTo({top:d.getBoundingClientRect().top + scrollY - 84, behavior:reducido() ? 'auto' : 'smooth'}); }; });
   if (cfg.armala && $('cajon-armala').dataset.listo)
     dentro.insertAdjacentHTML('beforeend', '<button class="anzuelo" type="button" data-cajon="cajon-armala"><b class="angosto">Armala a tu gusto</b><span>Elegí queso, fiambre, extra y alioli. Te sumamos el precio.</span><span class="ir" aria-hidden="true">' + ICO.der + '</span></button>');
   return el;
 }
+
+/* cabecera de la solapa invitada (Cocina Chiri): sello, título en Anton con la última palabra en ámbar y atajos a cada sección */
+function cabInvitada(cfg, bajada, cuenta, secs, porSeccion){
+  var pal = esc(cfg.titulo).split(' '), ult = pal.pop();
+  var saltos = secs.length > 1 ? '<nav class="chiri-saltos" aria-label="Secciones de ' + esc(cfg.titulo) + '">' + secs.map(function(n){
+    var c = porSeccion[n].filter(function(p){ return !esOpcion(p); }).length;
+    return '<button type="button" data-salto="' + cfg.id + '-' + slug(n) + '">' + esc(n) + '<span class="num">' + c + '</span></button>';
+  }).join('') + '</nav>' : '';
+  return '<header class="cab"><span class="chiri-sello">Desde la cocina del Chiringuito</span>' +
+    '<h2 id="' + cfg.id + '-t" data-ajustar>' + (pal.length ? pal.join(' ') + ' ' : '') + '<em>' + ult + '</em></h2>' +
+    '<p class="bajada">' + (bajada ? '<span>' + esc(bajada) + '</span>' : '') + cuenta + '</p>' + saltos + '</header>';
+}
+function slug(n){ return String(n).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
 
 /* cabecera de la solapa de colaboración: logos, título en bloques y sellos */
 function cabColab(cfg, bajada, cuenta){
@@ -707,6 +759,13 @@ function grilla(platos, nombreSec){
       '<div class="precios">' + chipsPrecio(p) + '</div>';
     ul.appendChild(li);
   });
+  return ul;
+}
+/* riel: las mismas tarjetas de la grilla, en una fila que se desliza */
+function riel(platos, nombreSec){
+  var ul = grilla(platos, nombreSec);
+  ul.className = 'riel';
+  ul.querySelectorAll('.destacado').forEach(function(li){ li.classList.remove('destacado'); });
   return ul;
 }
 function chipsPrecio(p){
